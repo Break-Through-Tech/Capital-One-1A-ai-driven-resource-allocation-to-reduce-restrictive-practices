@@ -32,7 +32,7 @@ env/
 # Conda / local env exports (keep environment.yml if added intentionally)
 *.conda
 
-# CRDC raw downloads and large processed tables (keep folder placeholders)
+# CRDC raw downloads and large processed tables
 data/**/*.csv
 data/**/*.xlsx
 data/**/*.xls
@@ -40,7 +40,6 @@ data/**/*.pdf
 data/**/*.zip
 data/**/*.txt
 !data/README.md
-!data/.gitkeep
 
 # Common local analysis dumps (any path)
 **/processed/*.csv
