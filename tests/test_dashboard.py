@@ -98,6 +98,10 @@ def test_shipped_snapshot_metrics_and_metadata():
     assert "reconstructed" in combined["provenance"]
 
 
+def radio(app, prefix):
+    return next(r for r in app.radio if r.key and r.key.startswith(prefix))
+
+
 def app_test():
     testing = pytest.importorskip("streamlit.testing.v1")
     pytest.importorskip("plotly")
@@ -109,10 +113,10 @@ def test_dashboard_all_views_and_empty_comparison():
     assert not app.exception
     assert app.metric[0].value == "0.409"
     for name in ["Compare models", "Data quality", "Presentation", "Overview"]:
-        app.radio[0].set_value(name).run()
+        radio(app, "view_").set_value(name).run()
         assert not app.exception, name
-    app.radio[0].set_value("Compare models").run()
-    app.multiselect[0].set_value([]).run()
+    radio(app, "view_").set_value("Compare models").run()
+    app.button_group[0].set_value([]).run()
     assert not app.exception
     assert any("Select at least" in x.value for x in app.info)
 
@@ -131,7 +135,7 @@ def test_dashboard_pinned_deep_link_and_missing_snapshot():
     app.run()
     assert not app.exception
     assert app.metric[0].value == "0.348"
-    assert app.radio[0].value == "Presentation"
+    assert radio(app, "view_").value == "Presentation"
     app = app_test()
     app.query_params["snapshot"] = "missing"
     app.run()
@@ -146,7 +150,7 @@ def test_backward_experiment_defaults_to_cv():
     )
     app.selectbox[0].set_value(backward["experiment_id"]).run()
     assert not app.exception
-    assert app.selectbox[2].value == "District-grouped CV"
+    assert radio(app, "eval_").value == "District-grouped CV"
     assert app.metric[0].value == "0.344"
 
 
@@ -184,10 +188,48 @@ def test_full_training_exports_snapshot_and_fast_run_does_not(
 
 def test_pin_button_preserves_cv_evaluation():
     app = app_test().run()
-    app.selectbox[2].set_value("District-grouped CV").run()
+    radio(app, "eval_").set_value("District-grouped CV").run()
     value = app.metric[0].value
     app.button[0].click().run()
     assert not app.exception
     assert app.query_params["evaluation"] == ["cv_mean"]
     assert app.metric[0].value == value
-    assert app.selectbox[1].value == "District-grouped CV"
+    assert radio(app, "eval_").value == "District-grouped CV"
+
+
+def test_predict_view_renders_with_or_without_local_models():
+    app = app_test()
+    app.default_timeout = 120
+    app.run()
+    radio(app, "view_").set_value("Predict").run()
+    assert not app.exception
+    import predict
+
+    info = next(
+        s for s in load_snapshots()[0] if len(s["info"]["train_years"]) == 3
+    )["info"]
+    if predict.missing_dependencies() or predict.find_model_dir(info) is None:
+        assert any("Predictions run only" in x.value for x in app.info)
+    else:
+        assert app.metric[0].label == "Schools scored"
+        assert app.metric[0].value == f'{info["test_rows"]:,}'
+
+
+def test_find_model_dir_matches_run_settings(tmp_path):
+    import predict
+
+    info = next(
+        s for s in load_snapshots()[0] if len(s["info"]["train_years"]) == 3
+    )["info"]
+    models = tmp_path / "models" / "run"
+    models.mkdir(parents=True)
+    (models / "M5.joblib").write_bytes(b"")
+    report = tmp_path / "reports" / "run"
+    report.mkdir(parents=True)
+    local = {k: info[k] for k in ("train_years", "test_year", "seed", "cv_folds")}
+    local.update(fast=False, exclude_states=[], model_dir="models/run")
+    (report / "run_info.json").write_text(json.dumps(local))
+    assert predict.find_model_dir(info, tmp_path / "reports", tmp_path) == models
+    local["seed"] = info["seed"] + 1
+    (report / "run_info.json").write_text(json.dumps(local))
+    assert predict.find_model_dir(info, tmp_path / "reports", tmp_path) is None
