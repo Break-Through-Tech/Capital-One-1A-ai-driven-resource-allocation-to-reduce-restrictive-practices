@@ -32,18 +32,26 @@ app, so the shared deploy shows an explanation in this view instead of predictio
 
 ## Share with the team
 
-Deploy through [Streamlit Community Cloud](https://share.streamlit.io/):
+The dashboard is live at **https://crdc-seclusion-models.streamlit.app/**.
 
-- Repository: `Break-Through-Tech/Capital-One-1A-ai-driven-resource-allocation-to-reduce-restrictive-practices`
-- Branch: `as/model-dashboard` while this stacked PR is under review; switch to `main` after merging.
+It runs on [Streamlit Community Cloud](https://share.streamlit.io/), which only deploys
+repositories where the deployer is a GitHub admin. So the app deploys from a fork:
+
+- Repository: `AureliaSindhu/Capital-One-1A-ai-driven-resource-allocation-to-reduce-restrictive-practices` (fork of this repo)
+- Branch: `main`
 - Entry point: `dashboard/app.py`
-- Python: 3.12 (Advanced settings).
-- Dependencies: `dashboard/requirements.txt` (Cloud finds the entry point's dependency file).
+- Python: 3.12 (Advanced settings)
+- Dependencies: `dashboard/requirements.txt` (Cloud finds the entry point's dependency file)
 
-Connecting the organization repo may require a GitHub administrator. The app is not
-publicly hosted merely because this PR exists. The owner must finish the account
-connection and deployment. The root README has a deploy link prefilled for this branch.
-Do not upload the raw CSVs or fitted model files to the dashboard.
+The fork does not update itself. After changes merge into this repo's `main`, sync the
+fork and the app redeploys within a few minutes:
+
+```bash
+gh repo sync AureliaSindhu/Capital-One-1A-ai-driven-resource-allocation-to-reduce-restrictive-practices
+```
+
+(or click **Sync fork** on the fork's GitHub page). Do not upload the raw CSVs or fitted
+model files; the hosted Predict view explains that predictions are local-only.
 
 After deployment, send teammates the app URL. Select a result/model/evaluation and
 click **Pin presentation** to create a stable URL. Keep its snapshot JSON in Git;
@@ -63,9 +71,9 @@ metrics remain fixed; the separately labeled latest-experiment comparison panel 
    immutable, aggregate-only JSON snapshot into `dashboard/data/runs/`. New runs record
    input-file and training-code hashes. `--fast` skips publication; `--no-dashboard`
    explicitly disables it. `--dashboard-dir PATH` selects another destination.
-3. Review and commit the new snapshot, then push it to the dashboard's deployed branch.
-   Streamlit Cloud updates from GitHub. Local sessions check every 30 seconds for newly
-   exported files; hosted sessions see files published to the deployed Git branch.
+3. Review and commit the new snapshot, merge it into `main`, then sync the fork (see
+   above) so the hosted app picks it up. Local sessions check every 30 seconds for newly
+   exported files.
 4. The app automatically discovers the latest snapshot for each experiment. No frontend
    edits are needed when an experiment adds a model through the same report contract.
 

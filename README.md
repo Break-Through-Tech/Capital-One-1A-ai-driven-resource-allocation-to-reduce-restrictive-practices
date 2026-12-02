@@ -127,8 +127,9 @@ python -m pip install -r dashboard/requirements.txt
 python -m streamlit run dashboard/app.py
 ```
 
-[Deploy on Streamlit Community Cloud](https://share.streamlit.io/deploy?repository=Break-Through-Tech/Capital-One-1A-ai-driven-resource-allocation-to-reduce-restrictive-practices&branch=as/model-dashboard&mainModule=dashboard/app.py)
+**Live app: [crdc-seclusion-models.streamlit.app](https://crdc-seclusion-models.streamlit.app/)**
 
-The deploy link starts setup; a public app URL will be available after the repository
-owner connects Streamlit and completes deployment. Model runs export small result
-snapshots automatically; commit and push those snapshots to update the hosted dashboard.
+The hosted app shows every view except school-level predictions, which need the trained
+models and cleaned data on your own machine. It deploys from the `main` branch of the fork
+`AureliaSindhu/Capital-One-1A-ai-driven-resource-allocation-to-reduce-restrictive-practices`; see [deployment](dashboard/README.md#share-with-the-team)
+for how it picks up new results.
