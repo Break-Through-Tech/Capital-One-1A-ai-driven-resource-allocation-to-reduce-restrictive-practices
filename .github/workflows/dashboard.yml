@@ -9,7 +9,7 @@ on:
       - 'tests/**'
       - '.github/workflows/dashboard.yml'
   push:
-    branches: [main, as/model-dashboard]
+    branches: [main]
     paths:
       - 'dashboard/**'
       - '.streamlit/**'
