@@ -45,25 +45,25 @@ Known limitations include missing or suppressed values, differences in reporting
 
 ## Project Goals
 
-The project currently focuses on:
+The project focuses on:
 
 1. Understanding the project problem and relevant stakeholders
 2. Auditing and organizing available datasets
 3. Cleaning and preprocessing project data
 4. Engineering meaningful school and resource-related features
 5. Conducting exploratory data analysis (EDA) and baseline analyses
-6. Identifying relationships between school resources and restrictive practices
-7. Preparing the data and insights for future predictive modeling
+6. Building and evaluating models that identify schools likely to report seclusion
+7. Tuning those models and presenting the findings through an interactive dashboard
 
 ## Team members 
 
-| Name | Github Handle |  |
-| -- | -- | -- |
-| Adhya Reddy Putta | @adhya-putta |  |
-| Aurelia Sindhunirmala | @aureliasindhu |  |
-| Huy Vu Bui | @vuhuybui |  |
-| Juan Gavilanes | @juanseb510 |  |
-| Sofia Felan | @sfelan968 |  |
+| Name | Github Handle |
+| -- | -- |
+| Adhya Reddy Putta | @adhya-putta |
+| Aurelia Sindhunirmala | @aureliasindhu |
+| Huy Vu Bui | @vuhuybui |
+| Juan Gavilanes | @juanseb510 |
+| Sofia Felan | @sfelan968 |
 
 ## Research Questions
 
@@ -79,42 +79,63 @@ Our analysis will explore questions such as:
 These questions may evolve as we learn more about the available data.
 
 
+# Milestones
 
-# Current Milestone
-
-### September — Data Foundation, Exploration, Preparation & Baseline Analysis
-
-The September milestone focuses on establishing the project's data foundation and preparing the team for future modeling work.
-
-| Task | Description | Target Date |
+| Milestone | Focus | Status |
 |---|---|---|
-| **Task #1 — Define problem scope and success metrics** | Review challenge goals, identify stakeholders, define research questions, project scope, and success metrics. | Sep 15 |
-| **Task #2 — Audit and organize available data** | Review datasets, document sources and variables, identify useful fields, and document data-quality issues. | Sep 15 |
-| **Task #3 — Clean and preprocess data** | Handle missing values, standardize fields, investigate duplicates/outliers, and create an analysis-ready dataset. | Sep 18 |
-| **Task #4 — Feature Engineering** | Create meaningful features describing school characteristics, resources, and restrictive-practice patterns. | Sep 22 |
-| **Task #5 — Complete project data analysis and September findings** | Conduct EDA, investigate relationships between variables, and summarize key September findings. | Sep 29 |
+| **1 — Data Exploration & Preparation** | Problem scope, data audit, cleaning all four CRDC years, EDA | Complete (Nov 5) |
+| **2 — Predictive Modeling** | Baseline model for any reported seclusion | Complete (Nov 18) |
+| **3 — Model Improvement & Final Presentation** | Model tuning, feature engineering, final slides and dashboard | **In progress** |
+
+## Current milestone: Model Improvement & Final Presentation
+
+| Task | Description | Owner | Target Date | Status |
+|---|---|---|---|---|
+| **Task #6 — Presentation hook & outline** | Draft the presentation story and outline. | @juanseb510 | Nov 8 | Done |
+| **Task #7 — Presentation dashboard** | Build the interactive model dashboard ([live app](https://crdc-seclusion-models.streamlit.app/)). | @aureliasindhu | Nov 8 | Done |
+| **Task #8 — Model tuning** | Tune the baseline models. | @vuhuybui | Nov 15 | Open |
+| **Task #9 — Feature engineering** | Engineer features based on the model-tuning results. | @sfelan968 | Nov 22 | Open |
+| **Task #10 — Finalize presentation slides & dashboard** | Finish the slides and dashboard for the final presentation. | @adhya-putta | Nov 27 | Open |
+
+## Completed milestones
+
+### Milestone 1 — Data Exploration & Preparation
+
+| Task | Description | Completed |
+|---|---|---|
+| **Task #1 — Define problem scope and success metrics** | Challenge goals, stakeholders, research questions, scope and success metrics. | Sep 15 |
+| **Task #2 — Audit and organize available data** | Data sources, variables, useful fields and data-quality issues ([audit](docs/data_audit.md), [dictionary](docs/data_dictionary.md)). | Oct 7 |
+| **Task #3 — Clean datasets** | One cleaning script or notebook per year (2015–16, 2017–18, 2020–21, 2021–22), all producing the same 50-column school table. | Oct 28 – Nov 5 |
+| **Task #4 — EDA** | Seclusion patterns, target definition and feature shortlist for each year ([findings](docs/eda/)). | Oct 28 |
+| **Task #5 — September findings** | Summary of the key early findings. | Oct 14 |
+
+### Milestone 2 — Predictive Modeling
+
+| Task | Description | Completed |
+|---|---|---|
+| **Task #5 — Build baseline model** | Six baseline models predicting whether a school reports any seclusion, with district-grouped CV and a later-year test ([results](docs/modeling/README_baseline.md)). | Nov 18 |
 
 Individual tasks are tracked as **GitHub Issues** and managed through our **GitHub Project board**.
 
 
 # Data Analysis Workflow
 
-Our current workflow is:
+Our workflow:
 
 ```text
 Problem Definition
         ↓
 Data Audit
         ↓
-Data Cleaning & Preprocessing
+Data Cleaning & Preprocessing (4 CRDC years)
         ↓
-Feature Engineering
+EDA & Feature Shortlist
         ↓
-EDA & Baseline Analysis
+Baseline Models
         ↓
-September Findings
+Model Tuning & Feature Engineering   ← current
         ↓
-Future Modeling
+Final Presentation & Dashboard
 ```
 
 ## Interactive model dashboard
