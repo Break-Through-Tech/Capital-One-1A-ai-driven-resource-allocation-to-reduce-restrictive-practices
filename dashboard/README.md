@@ -20,6 +20,16 @@ Open the URL printed by Streamlit. On macOS, if file watching fails, add
 model files, database, API keys, or training process. The initial aggregate result
 bundle is approximately 280 KB; dependencies are installed rather than committed.
 
+## Predictions (local only)
+
+The **Predict** view scores every test-year school with the selected model. It shows the
+highest-risk schools by state, observed seclusion by predicted-risk decile, a per-school
+lookup, and a what-if panel for enrollment, IDEA share and psychologist / social-worker
+staffing. It needs this experiment's trained models (`models/baseline/...`, found through
+the matching `reports/baseline/**/run_info.json`), the cleaned CSVs in `data/processed/`,
+and `requirements.txt` installed. All of these are git-ignored or omitted from the hosted
+app, so the shared deploy shows an explanation in this view instead of predictions.
+
 ## Share with the team
 
 Deploy through [Streamlit Community Cloud](https://share.streamlit.io/):
